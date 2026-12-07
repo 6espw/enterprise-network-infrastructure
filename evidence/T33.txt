@@ -1,0 +1,17 @@
+Test: T33
+Run: 2026-11-29 12:50 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] ISP-R1 cannot ping 203.0.113.2
+- [pass] EXT-SRV ssh -l netadmin 203.0.113.2: error shown: True, login prompt: False
+
+### ISP-R1# ping 203.0.113.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 203.0.113.2, timeout is 2 seconds:
+UUUUU
+Success rate is 0 percent (0/5)
+
+### EXT-SRV> ssh -l netadmin 203.0.113.2
+% Connection timed out; remote host not responding

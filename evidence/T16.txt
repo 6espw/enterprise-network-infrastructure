@@ -1,0 +1,78 @@
+Test: T16
+Run: 2026-11-29 12:49 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HQ-CORE-SW1: native [('Po1', '999'), ('Po2', '999')]
+- [pass] HQ-CORE-SW1: allowed [('Po1', '10,20,30,40,60,70,99'), ('Po2', '10,20,30,40,60,70,99')]
+- [pass] HQ-ACC-SW1: native [('Po1', '999'), ('Fa0/22', '999')]
+- [pass] HQ-ACC-SW1: allowed [('Po1', '10,20,30,40,60,70,99'), ('Fa0/22', '10,20,30,40,60,70,99')]
+- [pass] HQ-ACC-SW2: native [('Po2', '999'), ('Fa0/22', '999')]
+- [pass] HQ-ACC-SW2: allowed [('Po2', '10,20,30,40,60,70,99'), ('Fa0/22', '10,20,30,40,60,70,99')]
+- [pass] BR-SW1: native [('Gig0/1', '999')]
+- [pass] BR-SW1: allowed [('Gig0/1', '110,199')]
+
+### HQ-CORE-SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Po2         on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,60,70,99
+Po2         10,20,30,40,60,70,99
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,60,70,99
+Po2         10,20,30,40,60,70,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,60,70,99
+Po2         10,20,30,40,60,70,99
+
+### HQ-ACC-SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Fa0/22      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,60,70,99
+Fa0/22      10,20,30,40,60,70,99
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,60,70,99
+Fa0/22      10,20,30,40,60,70,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,60,70,99
+Fa0/22      10,20,30,40,60,70,99
+
+### HQ-ACC-SW2# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po2         on           802.1q         trunking      999
+Fa0/22      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po2         10,20,30,40,60,70,99
+Fa0/22      10,20,30,40,60,70,99
+
+Port        Vlans allowed and active in management domain
+Po2         10,20,30,40,60,70,99
+Fa0/22      10,20,30,40,60,70,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po2         10,20,30,40,60,70,99
+Fa0/22      none
+
+### BR-SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      110,199
+
+Port        Vlans allowed and active in management domain
+Gig0/1      110,199
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      110,199

@@ -1,0 +1,22 @@
+Test: T12
+Run: 2026-11-29 13:03 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HQ-EDGE-R1: 2 FULL neighbor(s), expected 2
+- [pass] HQ-CORE-SW1: 1 FULL neighbor(s), expected 1
+- [pass] BR-R1: 1 FULL neighbor(s), expected 1
+
+### HQ-EDGE-R1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:34    10.255.0.2      GigabitEthernet0/1
+3.3.3.3           1   FULL/DR         00:00:34    10.255.0.6      GigabitEthernet0/2
+
+### HQ-CORE-SW1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/BDR        00:00:34    10.255.0.1      GigabitEthernet0/1
+
+### BR-R1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/BDR        00:00:34    10.255.0.5      GigabitEthernet0/0

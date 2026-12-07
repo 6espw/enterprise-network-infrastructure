@@ -1,0 +1,61 @@
+Test: T09
+Run: 2026-11-29 18:18 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] IT-PC1 http://www.internet.example: status ok, page opened: True, expected: True
+- [pass] SALES-PC1 http://www.internet.example: status ok, page opened: True, expected: True
+- [pass] CORP-LAPTOP1 http://www.internet.example: status ok, page opened: True, expected: True
+- [pass] GUEST-LAPTOP1 http://www.internet.example: status ok, page opened: True, expected: True
+- [pass] BR-PC1 http://www.internet.example: status ok, page opened: True, expected: True
+
+### IT-PC1 web browser: http://www.internet.example
+{
+ "device": "IT-PC1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
+
+### SALES-PC1 web browser: http://www.internet.example
+{
+ "device": "SALES-PC1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
+
+### CORP-LAPTOP1 web browser: http://www.internet.example
+{
+ "device": "CORP-LAPTOP1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
+
+### GUEST-LAPTOP1 web browser: http://www.internet.example
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
+
+### BR-PC1 web browser: http://www.internet.example
+{
+ "device": "BR-PC1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}

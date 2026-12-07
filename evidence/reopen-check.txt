@@ -1,0 +1,31 @@
+Saved file check after reopening (Packet Tracer 9.0.1.0858)
+The reopened copy had the same SHA-256 hash as the baseline: E674997C2F36EE2C...
+The owner also checked that the Greek labels and colors looked correct.
+
+Checked: 2026-11-29 18:06 (Windows time)
+expected devices: 22 of 22 | others: ['Power Distribution Device0']
+cables: 22 of 22 | exact labels: 46 of 46
+{"access_point": "HQ-AP-CORP", "device": "CORP-LAPTOP1", "role": "client", "security": "wpa2_psk", "ssid": "CORP-WIFI"}
+{"access_point": "HQ-AP-GUEST", "device": "GUEST-LAPTOP1", "role": "client", "security": "wpa2_psk", "ssid": "GUEST-WIFI"}
+IT-PC1 ['10.10.10.50'] OK
+IT-PC2 ['10.10.10.51'] OK
+HR-PC1 ['10.10.20.50'] OK
+FIN-PC1 ['10.10.30.50'] OK
+SALES-PC1 ['10.10.40.50'] OK
+SALES-PC2 ['10.10.40.51'] OK
+BR-PC1 ['10.20.10.51'] OK
+BR-PC2 ['10.20.10.50'] OK
+CORP-LAPTOP1 ['10.10.60.50'] OK
+GUEST-LAPTOP1 ['10.10.70.50'] OK
+HQ-CORE-SW1 clock: 2:34:23.91 UTC Mon Nov 30 2026
+
+Running configurations compared with configs/:
+== ISP-R1: 97 lines, 0 differences
+== HQ-EDGE-R1: 140 lines, 0 differences
+== HQ-CORE-SW1: 411 lines, 0 differences
+== HQ-ACC-SW1: 280 lines, 0 differences
+== HQ-ACC-SW2: 269 lines, 0 differences
+== BR-R1: 142 lines, 0 differences
+== BR-SW1: 243 lines, 0 differences
+
+All seven running configurations were also identical to exported-configs/.

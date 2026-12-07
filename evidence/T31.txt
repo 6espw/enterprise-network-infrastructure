@@ -1,0 +1,98 @@
+Test: T31
+Run: 2026-11-29 12:53 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] SALES-PC2 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] F0/2 has learned SALES-PC2
+- [pass] SALES-PC1 to 10.10.40.1: 0 of 4 replies, expected 0
+- [pass] violations went from 0 to 3
+- [pass] the port stayed up
+- [pass] all 22 cables are connected
+- [pass] SALES-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] SALES-PC2 to 10.10.50.20: 4 of 4 replies, expected 4
+
+### SALES-PC2> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+### HQ-ACC-SW2# show port-security interface f0/2
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0030.F234.5114:40
+Security Violation Count   : 0
+
+### Cables
+SALES-PC2 unplugged, SALES-PC1 moved to HQ-ACC-SW2 F0/2
+
+### SALES-PC1> ping 10.10.40.1
+Pinging 10.10.40.1 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.40.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### HQ-ACC-SW2# show port-security interface f0/2
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 000A.F351.7CC5:40
+Security Violation Count   : 3
+
+### Cables
+Both PCs returned to their original ports
+
+### SALES-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time=10ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=13ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 13ms, Average = 5ms
+
+### SALES-PC2> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms

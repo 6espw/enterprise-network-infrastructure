@@ -1,0 +1,178 @@
+Test: T21
+Run: 2026-11-29 18:18 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HR-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] FIN-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] SALES-PC1 to 10.10.20.50: 0 of 4 replies, expected 0
+- [pass] SALES-PC1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] IT-PC1 to 10.10.20.50: 0 of 4 replies, expected 0
+- [pass] IT-PC1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] CORP-LAPTOP1 to 10.10.20.50: 0 of 4 replies, expected 0
+- [pass] CORP-LAPTOP1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.10.20.50: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] BR-PC1 to 10.10.20.50: 0 of 4 replies, expected 0
+- [pass] BR-PC1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] HR-PC1 to 10.10.30.50: 0 of 4 replies, expected 0
+- [pass] FIN-PC1 to 10.10.20.50: 0 of 4 replies, expected 0
+
+### HR-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time=1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+### FIN-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+### SALES-PC1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### SALES-PC1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+Reply from 10.10.40.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### IT-PC1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### IT-PC1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+Reply from 10.10.10.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### CORP-LAPTOP1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### CORP-LAPTOP1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+Reply from 10.10.60.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### BR-PC1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### BR-PC1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+Reply from 10.20.10.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### HR-PC1> ping 10.10.30.50
+Pinging 10.10.30.50 with 32 bytes of data:
+
+Reply from 10.10.20.1: Destination host unreachable.
+Reply from 10.10.20.1: Destination host unreachable.
+Reply from 10.10.20.1: Destination host unreachable.
+Reply from 10.10.20.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### FIN-PC1> ping 10.10.20.50
+Pinging 10.10.20.50 with 32 bytes of data:
+
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+
+Ping statistics for 10.10.20.50:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),

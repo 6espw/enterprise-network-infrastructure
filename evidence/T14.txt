@@ -1,0 +1,112 @@
+Test: T14
+Run: 2026-11-29 12:49 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HQ-EDGE-R1: ['GigabitEthernet0/1', 'GigabitEthernet0/2'] are not passive
+- [pass] HQ-EDGE-R1: GigabitEthernet0/0 is passive
+- [pass] HQ-CORE-SW1: ['GigabitEthernet0/1'] are not passive
+- [pass] HQ-CORE-SW1: Vlan40 is passive
+- [pass] BR-R1: ['GigabitEthernet0/0'] are not passive
+- [pass] BR-R1: GigabitEthernet0/1.110 is passive
+
+### HQ-EDGE-R1# show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  It is an autonomous system boundary router
+  Redistributing External Routes from,
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.255.0.0 0.0.0.3 area 0
+    10.255.0.4 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:03:12
+    2.2.2.2              110      00:03:12
+    3.3.3.3              110      00:03:12
+  Distance: (default is 110)
+
+### HQ-CORE-SW1# show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.10.0.0 0.0.255.255 area 0
+    10.255.0.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    FastEthernet0/1
+    FastEthernet0/2
+    FastEthernet0/3
+    FastEthernet0/4
+    FastEthernet0/5
+    FastEthernet0/6
+    FastEthernet0/7
+    FastEthernet0/8
+    FastEthernet0/9
+    FastEthernet0/10
+    FastEthernet0/11
+    FastEthernet0/12
+    FastEthernet0/13
+    FastEthernet0/14
+    FastEthernet0/15
+    FastEthernet0/16
+    FastEthernet0/17
+    FastEthernet0/18
+    FastEthernet0/19
+    FastEthernet0/20
+    FastEthernet0/21
+    FastEthernet0/22
+    FastEthernet0/23
+    FastEthernet0/24
+    GigabitEthernet0/2
+    Port-channel1
+    Port-channel2
+    Vlan10
+    Vlan20
+    Vlan30
+    Vlan40
+    Vlan50
+    Vlan60
+    Vlan70
+    Vlan99
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:03:12
+    2.2.2.2              110      00:03:12
+    3.3.3.3              110      00:03:12
+  Distance: (default is 110)
+
+### BR-R1# show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 3.3.3.3
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.255.0.4 0.0.0.3 area 0
+    10.20.10.0 0.0.0.255 area 0
+    10.20.99.0 0.0.0.31 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+    GigabitEthernet0/1.110
+    GigabitEthernet0/1.199
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:03:07
+    2.2.2.2              110      00:03:07
+    3.3.3.3              110      00:03:12
+  Distance: (default is 110)

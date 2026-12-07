@@ -1,0 +1,106 @@
+Test: T19
+Run: 2026-11-29 12:49 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] the core is root for VLAN 40
+- [pass] HQ-ACC-SW1 has the backup root priority
+- [pass] F0/22 on HQ-ACC-SW2 is blocked
+- [pass] the core is root for VLAN 50
+- [pass] BR-SW1 is root for VLAN 110
+
+### HQ-CORE-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4136  (priority 4096 sys-id-ext 40)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Desg FWD 12        128.28   P2p
+Po1              Desg FWD 12        128.27   P2p
+
+### HQ-ACC-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8232  (priority 8192 sys-id-ext 40)
+             Address     000C.8536.9D79
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/22           Desg FWD 19        128.22   P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+Po1              Root FWD 12        128.27   P2p
+
+### HQ-ACC-SW2# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0004.9A5C.3635
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/22           Altn BLK 19        128.22   P2p
+Po2              Root FWD 12        128.27   P2p
+
+### HQ-CORE-SW1# show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4146  (priority 4096 sys-id-ext 50)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/11           Desg FWD 19        128.11   P2p
+Fa0/12           Desg FWD 19        128.12   P2p
+
+### BR-SW1# show spanning-tree vlan 110
+VLAN0110
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4206
+             Address     0002.4A15.CE1D
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4206  (priority 4096 sys-id-ext 110)
+             Address     0002.4A15.CE1D
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Desg FWD 4         128.25   P2p

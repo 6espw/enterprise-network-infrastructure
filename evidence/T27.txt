@@ -1,0 +1,99 @@
+Test: T27
+Run: 2026-11-29 18:19 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] GUEST-LAPTOP1 http://www.internet.example: status ok, page opened: True, expected: True
+- [pass] GUEST-LAPTOP1 to 10.10.50.10: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.10.50.20: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.10.10.1: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.10.99.1: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 to 10.20.10.51: 0 of 4 replies, expected 0
+- [pass] GUEST-LAPTOP1 http://10.10.50.20: status timeout, page opened: False, expected: False
+- [pass] GUEST-LAPTOP1 http://www.internet.example: status ok, page opened: True, expected: True
+
+### GUEST-LAPTOP1 web browser: http://www.internet.example
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
+
+### GUEST-LAPTOP1> ping 10.10.50.10
+Pinging 10.10.50.10 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.50.10:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.10.10.1
+Pinging 10.10.10.1 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.10.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.10.99.1
+Pinging 10.10.99.1 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.10.99.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1> ping 10.20.10.51
+Pinging 10.20.10.51 with 32 bytes of data:
+
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+Reply from 10.10.70.1: Destination host unreachable.
+
+Ping statistics for 10.20.10.51:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+### GUEST-LAPTOP1 web browser: http://10.10.50.20
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "",
+ "server": "10.10.50.20",
+ "status": "timeout",
+ "text": "",
+ "url": "http://10.10.50.20"
+}
+
+### GUEST-LAPTOP1 web browser: http://www.internet.example
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}

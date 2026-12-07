@@ -1,0 +1,216 @@
+Test: T26
+Run: 2026-11-29 18:06 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] IT-PC1 telnet 10.10.99.1: error shown: True, login prompt: False
+- [pass] the temporary rule was not there before the test
+- [pass] IT-PC1 telnet 10.10.99.1: error shown: True, login prompt: False
+- [pass] Telnet matched the temporary permit rule
+- [pass] the temporary rule was removed
+
+### IT-PC1> telnet 10.10.99.1
+Trying 10.10.99.1 ...
+% Connection timed out; remote host not responding
+
+### HQ-CORE-SW1# show access-lists
+Standard IP access list 10
+    10 permit 10.10.10.0 0.0.0.255
+Extended IP access list IT-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit ip 10.10.10.0 0.0.0.255 10.10.50.0 0.0.0.31
+    40 permit tcp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 eq 22
+    50 permit tcp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 eq 22
+    60 permit tcp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 eq 22
+    70 permit icmp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 echo
+    80 permit icmp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 echo
+    90 permit icmp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 echo
+    100 permit icmp 10.10.10.0 0.0.0.255 host 10.10.10.1 echo
+    110 permit icmp 10.10.10.0 0.0.0.255 10.10.40.0 0.0.0.255 echo
+    120 permit icmp 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255 echo
+    130 permit icmp 10.10.10.0 0.0.0.255 10.20.10.0 0.0.0.255 echo
+    140 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    150 deny ip any host 203.0.113.2
+    160 permit ip any any
+Extended IP access list EMPLOYEE-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (10 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 10.10.50.10 eq domain
+    40 permit tcp any host 10.10.50.10 eq domain
+    50 permit tcp any host 10.10.50.20 eq www
+    60 permit icmp any 10.10.50.0 0.0.0.31 echo
+    70 permit icmp any host 10.10.20.1 echo
+    80 permit icmp any host 10.10.30.1 echo
+    90 permit icmp any host 10.10.40.1 echo
+    100 permit icmp any host 10.10.60.1 echo
+    110 permit icmp any 10.10.10.0 0.0.0.255 echo-reply
+    120 deny ip any 10.0.0.0 0.255.255.255
+    130 deny ip any host 203.0.113.2
+    140 permit ip any any
+Extended IP access list GUEST-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 198.51.100.10 eq domain
+    40 permit tcp any host 198.51.100.10 eq domain
+    50 deny udp any any eq domain
+    60 deny tcp any any eq domain
+    70 deny ip any 10.0.0.0 0.255.255.255
+    80 deny ip any host 203.0.113.2
+    90 permit ip any any
+
+### HQ-CORE-SW1(config)#
+ip access-list extended IT-IN
+5 permit tcp 10.10.10.0 0.0.0.255 host 10.10.99.1 eq 23
+exit
+
+### IT-PC1> telnet 10.10.99.1
+Trying 10.10.99.1 ...Open
+
+[Connection to 10.10.99.1 closed by foreign host]
+
+### HQ-CORE-SW1# show access-lists
+Standard IP access list 10
+    10 permit 10.10.10.0 0.0.0.255 (1 match(es))
+Extended IP access list IT-IN
+    5 permit tcp 10.10.10.0 0.0.0.255 host 10.10.99.1 eq telnet (3 match(es))
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit ip 10.10.10.0 0.0.0.255 10.10.50.0 0.0.0.31
+    40 permit tcp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 eq 22
+    50 permit tcp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 eq 22
+    60 permit tcp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 eq 22
+    70 permit icmp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 echo
+    80 permit icmp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 echo
+    90 permit icmp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 echo
+    100 permit icmp 10.10.10.0 0.0.0.255 host 10.10.10.1 echo
+    110 permit icmp 10.10.10.0 0.0.0.255 10.10.40.0 0.0.0.255 echo
+    120 permit icmp 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255 echo
+    130 permit icmp 10.10.10.0 0.0.0.255 10.20.10.0 0.0.0.255 echo
+    140 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    150 deny ip any host 203.0.113.2
+    160 permit ip any any
+Extended IP access list EMPLOYEE-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (10 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 10.10.50.10 eq domain
+    40 permit tcp any host 10.10.50.10 eq domain
+    50 permit tcp any host 10.10.50.20 eq www
+    60 permit icmp any 10.10.50.0 0.0.0.31 echo
+    70 permit icmp any host 10.10.20.1 echo
+    80 permit icmp any host 10.10.30.1 echo
+    90 permit icmp any host 10.10.40.1 echo
+    100 permit icmp any host 10.10.60.1 echo
+    110 permit icmp any 10.10.10.0 0.0.0.255 echo-reply
+    120 deny ip any 10.0.0.0 0.255.255.255
+    130 deny ip any host 203.0.113.2
+    140 permit ip any any
+Extended IP access list GUEST-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 198.51.100.10 eq domain
+    40 permit tcp any host 198.51.100.10 eq domain
+    50 deny udp any any eq domain
+    60 deny tcp any any eq domain
+    70 deny ip any 10.0.0.0 0.255.255.255
+    80 deny ip any host 203.0.113.2
+    90 permit ip any any
+
+### HQ-CORE-SW1# show access-lists
+Standard IP access list 10
+    10 permit 10.10.10.0 0.0.0.255 (1 match(es))
+Extended IP access list IT-IN
+    5 permit tcp 10.10.10.0 0.0.0.255 host 10.10.99.1 eq telnet (3 match(es))
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit ip 10.10.10.0 0.0.0.255 10.10.50.0 0.0.0.31
+    40 permit tcp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 eq 22
+    50 permit tcp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 eq 22
+    60 permit tcp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 eq 22
+    70 permit icmp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 echo
+    80 permit icmp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 echo
+    90 permit icmp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 echo
+    100 permit icmp 10.10.10.0 0.0.0.255 host 10.10.10.1 echo
+    110 permit icmp 10.10.10.0 0.0.0.255 10.10.40.0 0.0.0.255 echo
+    120 permit icmp 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255 echo
+    130 permit icmp 10.10.10.0 0.0.0.255 10.20.10.0 0.0.0.255 echo
+    140 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    150 deny ip any host 203.0.113.2
+    160 permit ip any any
+Extended IP access list EMPLOYEE-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (10 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 10.10.50.10 eq domain
+    40 permit tcp any host 10.10.50.10 eq domain
+    50 permit tcp any host 10.10.50.20 eq www
+    60 permit icmp any 10.10.50.0 0.0.0.31 echo
+    70 permit icmp any host 10.10.20.1 echo
+    80 permit icmp any host 10.10.30.1 echo
+    90 permit icmp any host 10.10.40.1 echo
+    100 permit icmp any host 10.10.60.1 echo
+    110 permit icmp any 10.10.10.0 0.0.0.255 echo-reply
+    120 deny ip any 10.0.0.0 0.255.255.255
+    130 deny ip any host 203.0.113.2
+    140 permit ip any any
+Extended IP access list GUEST-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 198.51.100.10 eq domain
+    40 permit tcp any host 198.51.100.10 eq domain
+    50 deny udp any any eq domain
+    60 deny tcp any any eq domain
+    70 deny ip any 10.0.0.0 0.255.255.255
+    80 deny ip any host 203.0.113.2
+    90 permit ip any any
+
+### HQ-CORE-SW1(config)#
+ip access-list extended IT-IN
+no 5
+exit
+
+### HQ-CORE-SW1# show access-lists
+Standard IP access list 10
+    10 permit 10.10.10.0 0.0.0.255 (1 match(es))
+Extended IP access list IT-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit ip 10.10.10.0 0.0.0.255 10.10.50.0 0.0.0.31
+    40 permit tcp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 eq 22
+    50 permit tcp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 eq 22
+    60 permit tcp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 eq 22
+    70 permit icmp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.31 echo
+    80 permit icmp 10.10.10.0 0.0.0.255 10.20.99.0 0.0.0.31 echo
+    90 permit icmp 10.10.10.0 0.0.0.255 10.255.0.0 0.0.0.7 echo
+    100 permit icmp 10.10.10.0 0.0.0.255 host 10.10.10.1 echo
+    110 permit icmp 10.10.10.0 0.0.0.255 10.10.40.0 0.0.0.255 echo
+    120 permit icmp 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255 echo
+    130 permit icmp 10.10.10.0 0.0.0.255 10.20.10.0 0.0.0.255 echo
+    140 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    150 deny ip any host 203.0.113.2
+    160 permit ip any any
+Extended IP access list EMPLOYEE-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (10 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 10.10.50.10 eq domain
+    40 permit tcp any host 10.10.50.10 eq domain
+    50 permit tcp any host 10.10.50.20 eq www
+    60 permit icmp any 10.10.50.0 0.0.0.31 echo
+    70 permit icmp any host 10.10.20.1 echo
+    80 permit icmp any host 10.10.30.1 echo
+    90 permit icmp any host 10.10.40.1 echo
+    100 permit icmp any host 10.10.60.1 echo
+    110 permit icmp any 10.10.10.0 0.0.0.255 echo-reply
+    120 deny ip any 10.0.0.0 0.255.255.255
+    130 deny ip any host 203.0.113.2
+    140 permit ip any any
+Extended IP access list GUEST-IN
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))
+    20 permit udp any eq bootpc host 10.10.50.10 eq bootps
+    30 permit udp any host 198.51.100.10 eq domain
+    40 permit tcp any host 198.51.100.10 eq domain
+    50 deny udp any any eq domain
+    60 deny tcp any any eq domain
+    70 deny ip any 10.0.0.0 0.255.255.255
+    80 deny ip any host 203.0.113.2
+    90 permit ip any any

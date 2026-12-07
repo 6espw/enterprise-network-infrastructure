@@ -1,0 +1,34 @@
+Test: T06
+Run: 2026-11-29 12:49 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] SALES-PC1: the name resolved to 10.10.50.20
+- [pass] BR-PC1: the name resolved to 10.10.50.20
+
+### SALES-PC1> ping intranet.corp.example
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+### BR-PC1> ping intranet.corp.example
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time=11ms TTL=125
+Reply from 10.10.50.20: bytes=32 time=10ms TTL=125
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=125
+Reply from 10.10.50.20: bytes=32 time=23ms TTL=125
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 23ms, Average = 11ms

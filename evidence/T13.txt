@@ -1,0 +1,73 @@
+Test: T13
+Run: 2026-11-29 12:49 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HQ-CORE-SW1: OSPF route to 10.20.10.0
+- [pass] HQ-CORE-SW1: OSPF route to 10.20.99.0
+- [pass] HQ-CORE-SW1: O*E2 default route
+- [pass] BR-R1: OSPF route to 10.10.10.0
+- [pass] BR-R1: OSPF route to 10.10.20.0
+- [pass] BR-R1: OSPF route to 10.10.30.0
+- [pass] BR-R1: OSPF route to 10.10.40.0
+- [pass] BR-R1: OSPF route to 10.10.50.0
+- [pass] BR-R1: OSPF route to 10.10.60.0
+- [pass] BR-R1: OSPF route to 10.10.70.0
+- [pass] BR-R1: OSPF route to 10.10.99.0
+- [pass] BR-R1: O*E2 default route
+
+### HQ-CORE-SW1# show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.255.0.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 12 subnets, 3 masks
+C       10.10.10.0/24 is directly connected, Vlan10
+C       10.10.20.0/24 is directly connected, Vlan20
+C       10.10.30.0/24 is directly connected, Vlan30
+C       10.10.40.0/24 is directly connected, Vlan40
+C       10.10.50.0/27 is directly connected, Vlan50
+C       10.10.60.0/24 is directly connected, Vlan60
+C       10.10.70.0/24 is directly connected, Vlan70
+C       10.10.99.0/27 is directly connected, Vlan99
+O       10.20.10.0/24 [110/3] via 10.255.0.1, 00:03:07, GigabitEthernet0/1
+O       10.20.99.0/27 [110/3] via 10.255.0.1, 00:03:07, GigabitEthernet0/1
+C       10.255.0.0/30 is directly connected, GigabitEthernet0/1
+O       10.255.0.4/30 [110/2] via 10.255.0.1, 00:03:07, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.255.0.1, 00:03:07, GigabitEthernet0/1
+
+### BR-R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.255.0.5 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 15 subnets, 4 masks
+O       10.10.10.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.20.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.30.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.40.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.50.0/27 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.60.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.70.0/24 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+O       10.10.99.0/27 [110/3] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+C       10.20.10.0/24 is directly connected, GigabitEthernet0/1.110
+L       10.20.10.1/32 is directly connected, GigabitEthernet0/1.110
+C       10.20.99.0/27 is directly connected, GigabitEthernet0/1.199
+L       10.20.99.1/32 is directly connected, GigabitEthernet0/1.199
+O       10.255.0.0/30 [110/2] via 10.255.0.5, 00:02:58, GigabitEthernet0/0
+C       10.255.0.4/30 is directly connected, GigabitEthernet0/0
+L       10.255.0.6/32 is directly connected, GigabitEthernet0/0
+O*E2 0.0.0.0/0 [110/1] via 10.255.0.5, 00:03:08, GigabitEthernet0/0

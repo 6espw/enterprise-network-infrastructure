@@ -1,0 +1,20 @@
+Test: T02
+Run: 2026-11-29 13:03 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] SALES-PC1 to 10.10.40.51: 4 of 4 replies, expected 4
+
+### SALES-PC1> ping 10.10.40.51
+Pinging 10.10.40.51 with 32 bytes of data:
+
+Reply from 10.10.40.51: bytes=32 time<1ms TTL=128
+Reply from 10.10.40.51: bytes=32 time<1ms TTL=128
+Reply from 10.10.40.51: bytes=32 time<1ms TTL=128
+Reply from 10.10.40.51: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.10.40.51:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms

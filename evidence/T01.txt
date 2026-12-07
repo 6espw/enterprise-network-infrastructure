@@ -1,0 +1,414 @@
+Test: T01
+Run: 2026-11-29 15:28 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] IT-PC1: address 10.10.10.50 is in its pool
+- [pass] IT-PC1: gateway 10.10.10.1
+- [pass] IT-PC1: DNS server 10.10.50.10
+- [pass] IT-PC2: address 10.10.10.51 is in its pool
+- [pass] IT-PC2: gateway 10.10.10.1
+- [pass] IT-PC2: DNS server 10.10.50.10
+- [pass] HR-PC1: address 10.10.20.50 is in its pool
+- [pass] HR-PC1: gateway 10.10.20.1
+- [pass] HR-PC1: DNS server 10.10.50.10
+- [pass] FIN-PC1: address 10.10.30.50 is in its pool
+- [pass] FIN-PC1: gateway 10.10.30.1
+- [pass] FIN-PC1: DNS server 10.10.50.10
+- [pass] SALES-PC1: address 10.10.40.50 is in its pool
+- [pass] SALES-PC1: gateway 10.10.40.1
+- [pass] SALES-PC1: DNS server 10.10.50.10
+- [pass] SALES-PC2: address 10.10.40.51 is in its pool
+- [pass] SALES-PC2: gateway 10.10.40.1
+- [pass] SALES-PC2: DNS server 10.10.50.10
+- [pass] BR-PC1: address 10.20.10.50 is in its pool
+- [pass] BR-PC1: gateway 10.20.10.1
+- [pass] BR-PC1: DNS server 10.10.50.10
+- [pass] BR-PC2: address 10.20.10.51 is in its pool
+- [pass] BR-PC2: gateway 10.20.10.1
+- [pass] BR-PC2: DNS server 10.10.50.10
+- [pass] CORP-LAPTOP1: address 10.10.60.50 is in its pool
+- [pass] CORP-LAPTOP1: gateway 10.10.60.1
+- [pass] CORP-LAPTOP1: DNS server 10.10.50.10
+- [pass] GUEST-LAPTOP1: address 10.10.70.50 is in its pool
+- [pass] GUEST-LAPTOP1: gateway 10.10.70.1
+- [pass] GUEST-LAPTOP1: DNS server 198.51.100.10
+
+### IT-PC1> ipconfig /renew
+IP Address......................: 10.10.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.10.1
+   DNS Server......................: 10.10.50.10
+
+### IT-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0009.7C4C.7703
+   Link-local IPv6 Address.........: FE80::209:7CFF:FE4C:7703
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-8B-8B-9B-00-09-7C-4C-77-03
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.474E.9D39
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-8B-8B-9B-00-09-7C-4C-77-03
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### IT-PC2> ipconfig /renew
+IP Address......................: 10.10.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.10.1
+   DNS Server......................: 10.10.50.10
+
+### IT-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.63A9.A4D4
+   Link-local IPv6 Address.........: FE80::201:63FF:FEA9:A4D4
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D9-4C-AD-86-00-01-63-A9-A4-D4
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.974D.A819
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D9-4C-AD-86-00-01-63-A9-A4-D4
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### HR-PC1> ipconfig /renew
+IP Address......................: 10.10.20.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.20.1
+   DNS Server......................: 10.10.50.10
+
+### HR-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.9767.CE21
+   Link-local IPv6 Address.........: FE80::2D0:97FF:FE67:CE21
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.20.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.20.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4D-90-89-0A-00-D0-97-67-CE-21
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A374.1A0B
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4D-90-89-0A-00-D0-97-67-CE-21
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### FIN-PC1> ipconfig /renew
+IP Address......................: 10.10.30.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.30.1
+   DNS Server......................: 10.10.50.10
+
+### FIN-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.5C50.3A6C
+   Link-local IPv6 Address.........: FE80::260:5CFF:FE50:3A6C
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.30.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.30.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-7A-91-0B-84-00-60-5C-50-3A-6C
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C927.9A84
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-7A-91-0B-84-00-60-5C-50-3A-6C
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### SALES-PC1> ipconfig /renew
+IP Address......................: 10.10.40.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.40.1
+   DNS Server......................: 10.10.50.10
+
+### SALES-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F351.7CC5
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FE51:7CC5
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.40.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.40.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2C-4E-34-5E-00-0A-F3-51-7C-C5
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F3D3.4E83
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2C-4E-34-5E-00-0A-F3-51-7C-C5
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### SALES-PC2> ipconfig /renew
+IP Address......................: 10.10.40.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.40.1
+   DNS Server......................: 10.10.50.10
+
+### SALES-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F234.5114
+   Link-local IPv6 Address.........: FE80::230:F2FF:FE34:5114
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.40.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.40.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D1-32-36-11-00-30-F2-34-51-14
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A322.0421
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D1-32-36-11-00-30-F2-34-51-14
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### BR-PC1> ipconfig /renew
+IP Address......................: 10.20.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.20.10.1
+   DNS Server......................: 10.10.50.10
+
+### BR-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.4750.44CA
+   Link-local IPv6 Address.........: FE80::260:47FF:FE50:44CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.20.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-07-1D-BC-7B-00-60-47-50-44-CA
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0004.9A05.B029
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-07-1D-BC-7B-00-60-47-50-44-CA
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### BR-PC2> ipconfig /renew
+IP Address......................: 10.20.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.20.10.1
+   DNS Server......................: 10.10.50.10
+
+### BR-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000C.852D.C2B9
+   Link-local IPv6 Address.........: FE80::20C:85FF:FE2D:C2B9
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.20.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-E5-78-82-18-00-0C-85-2D-C2-B9
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.A3C9.6670
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-E5-78-82-18-00-0C-85-2D-C2-B9
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### CORP-LAPTOP1> ipconfig /all
+Wireless0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.0C87.E127
+   Link-local IPv6 Address.........: FE80::290:CFF:FE87:E127
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.60.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.60.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 838762661
+   DHCPv6 Client DUID..............: 00-01-00-01-BD-68-7E-B7-00-90-0C-87-E1-27
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.F7BD.C7B0
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 838762661
+   DHCPv6 Client DUID..............: 00-01-00-01-BD-68-7E-B7-00-90-0C-87-E1-27
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### GUEST-LAPTOP1> ipconfig /all
+Wireless0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0009.7C23.4AC1
+   Link-local IPv6 Address.........: FE80::209:7CFF:FE23:4AC1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.70.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.70.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 1807522898
+   DHCPv6 Client DUID..............: 00-01-00-01-52-CB-C4-1E-00-09-7C-23-4A-C1
+   DNS Servers.....................: ::
+                                     198.51.100.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.43C5.7C1E
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 1807522898
+   DHCPv6 Client DUID..............: 00-01-00-01-52-CB-C4-1E-00-09-7C-23-4A-C1
+   DNS Servers.....................: ::
+                                     198.51.100.10

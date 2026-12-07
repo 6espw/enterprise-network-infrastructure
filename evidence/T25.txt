@@ -1,0 +1,22 @@
+Test: T25
+Run: 2026-11-29 15:33 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] SALES-PC1 ssh -l netadmin 10.10.40.1: error shown: True, login prompt: False
+- [pass] SALES-PC1 ssh -l netadmin 203.0.113.2: error shown: True, login prompt: False
+- [pass] GUEST-LAPTOP1 ssh -l netadmin 10.10.70.1: error shown: True, login prompt: False
+- [pass] GUEST-LAPTOP1 ssh -l netadmin 203.0.113.2: error shown: True, login prompt: False
+
+### SALES-PC1> ssh -l netadmin 10.10.40.1
+% Connection timed out; remote host not responding
+
+### SALES-PC1> ssh -l netadmin 203.0.113.2
+% Connection timed out; remote host not responding
+
+### GUEST-LAPTOP1> ssh -l netadmin 10.10.70.1
+% Connection timed out; remote host not responding
+
+### GUEST-LAPTOP1> ssh -l netadmin 203.0.113.2
+% Connection timed out; remote host not responding

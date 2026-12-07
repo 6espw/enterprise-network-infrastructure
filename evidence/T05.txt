@@ -1,0 +1,20 @@
+Test: T05
+Run: 2026-11-29 13:03 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] BR-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+
+### BR-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=125
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=125
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=125
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=125
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms

@@ -1,0 +1,50 @@
+Test: T08
+Run: 2026-11-29 15:28 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] SALES-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] HR-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] CORP-LAPTOP1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] BR-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+
+### SALES-PC1 web browser: http://intranet.corp.example
+{
+ "device": "SALES-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### HR-PC1 web browser: http://intranet.corp.example
+{
+ "device": "HR-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### CORP-LAPTOP1 web browser: http://intranet.corp.example
+{
+ "device": "CORP-LAPTOP1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### BR-PC1 web browser: http://intranet.corp.example
+{
+ "device": "BR-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}

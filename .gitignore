@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# Packet Tracer automatic backups
+*.pkt~
+*.bak
+# Local automation tools and secrets
+.tools/
+# Editor and operating system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

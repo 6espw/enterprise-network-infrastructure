@@ -1,0 +1,930 @@
+Scenario: F02
+Run: 2026-11-29 18:18 (Windows time)
+Packet Tracer: 9.0.1.0858
+
+Fault checks: Passed
+- [pass] SALES-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] F0/1 was down while the ping was still running: True
+- [pass] long ping during the fault: 50 of 50 replies, at least 45 expected
+- [pass] HQ-CORE-SW1: Po1 is still up (SU)
+- [pass] HQ-CORE-SW1: Fa0/2 is still bundled
+- [pass] HQ-CORE-SW1: only one Po1 member is bundled
+- [pass] HQ-ACC-SW1: Po1 is still up (SU)
+- [pass] HQ-ACC-SW1: Fa0/24 is still bundled
+- [pass] HQ-ACC-SW1: only one Po1 member is bundled
+- [pass] SALES-PC1 to 10.10.50.20: 4 of 4 replies, expected 4
+- [pass] the core is root for VLAN 40
+- [pass] HQ-ACC-SW1 has the backup root priority
+- [pass] F0/22 on HQ-ACC-SW2 is blocked
+
+Recovery checks: Passed
+- [pass] 8 of 8 EtherChannel ports are bundled
+- [pass] 4 of 4 port-channel ends show SU and LACP
+- [pass] the core is root for VLAN 40
+- [pass] HQ-ACC-SW1 has the backup root priority
+- [pass] F0/22 on HQ-ACC-SW2 is blocked
+- [pass] the core is root for VLAN 50
+- [pass] BR-SW1 is root for VLAN 110
+- [pass] IT-PC1: address 10.10.10.50 is in its pool
+- [pass] IT-PC1: gateway 10.10.10.1
+- [pass] IT-PC1: DNS server 10.10.50.10
+- [pass] IT-PC2: address 10.10.10.51 is in its pool
+- [pass] IT-PC2: gateway 10.10.10.1
+- [pass] IT-PC2: DNS server 10.10.50.10
+- [pass] HR-PC1: address 10.10.20.50 is in its pool
+- [pass] HR-PC1: gateway 10.10.20.1
+- [pass] HR-PC1: DNS server 10.10.50.10
+- [pass] FIN-PC1: address 10.10.30.50 is in its pool
+- [pass] FIN-PC1: gateway 10.10.30.1
+- [pass] FIN-PC1: DNS server 10.10.50.10
+- [pass] SALES-PC1: address 10.10.40.50 is in its pool
+- [pass] SALES-PC1: gateway 10.10.40.1
+- [pass] SALES-PC1: DNS server 10.10.50.10
+- [pass] SALES-PC2: address 10.10.40.51 is in its pool
+- [pass] SALES-PC2: gateway 10.10.40.1
+- [pass] SALES-PC2: DNS server 10.10.50.10
+- [pass] BR-PC1: address 10.20.10.51 is in its pool
+- [pass] BR-PC1: gateway 10.20.10.1
+- [pass] BR-PC1: DNS server 10.10.50.10
+- [pass] BR-PC2: address 10.20.10.50 is in its pool
+- [pass] BR-PC2: gateway 10.20.10.1
+- [pass] BR-PC2: DNS server 10.10.50.10
+- [pass] CORP-LAPTOP1: address 10.10.60.50 is in its pool
+- [pass] CORP-LAPTOP1: gateway 10.10.60.1
+- [pass] CORP-LAPTOP1: DNS server 10.10.50.10
+- [pass] GUEST-LAPTOP1: address 10.10.70.50 is in its pool
+- [pass] GUEST-LAPTOP1: gateway 10.10.70.1
+- [pass] GUEST-LAPTOP1: DNS server 198.51.100.10
+- [pass] SALES-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] HR-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] CORP-LAPTOP1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] BR-PC1 http://intranet.corp.example: status ok, page opened: True, expected: True
+- [pass] HQ-EDGE-R1: 2 FULL neighbor(s), expected 2
+- [pass] HQ-CORE-SW1: 1 FULL neighbor(s), expected 1
+- [pass] BR-R1: 1 FULL neighbor(s), expected 1
+- [pass] all 22 cables are connected
+
+### SALES-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=19ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 19ms, Average = 4ms
+
+### HQ-CORE-SW1(config)#
+interface FastEthernet0/1
+shutdown
+exit
+
+### HQ-CORE-SW1# show interfaces f0/1
+FastEthernet0/1 is administratively down, line protocol is down (disabled)
+  Hardware is Lance, address is 0090.2b7c.6101 (bia 0090.2b7c.6101)
+  Description: LACP member to HQ-ACC-SW1
+  MTU 1500 bytes, BW 100000 Kbit, DLY 100 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+### SALES-PC1> ping -n 50 10.10.50.20 (running during the fault)
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=19ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=21ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time=10ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 50, Received = 50, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 21ms, Average = 1ms
+
+### HQ-CORE-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(D) Fa0/2(P) 
+2      Po2(SU)           LACP   Fa0/3(P) Fa0/4(P)
+
+### HQ-CORE-SW1# show interfaces port-channel 1
+Port-channel1 is up, line protocol is up (connected)
+  Hardware is EtherChannel, address is 00d0.5814.dddb (bia 00d0.5814.dddb)
+  Description: Trunk to HQ-ACC-SW1
+  MTU 1500 bytes, BW 100000 Kbit, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  Members in this channel: Fa0/2 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+### HQ-ACC-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/23(D) Fa0/24(P)
+
+### HQ-ACC-SW1# show interfaces port-channel 1
+Port-channel1 is up, line protocol is up (connected)
+  Hardware is EtherChannel, address is 00e0.8f11.42dd (bia 00e0.8f11.42dd)
+  Description: Trunk to HQ-CORE-SW1
+  MTU 1500 bytes, BW 100000 Kbit, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  Members in this channel: Fa0/24 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+### SALES-PC1> ping 10.10.50.20
+Pinging 10.10.50.20 with 32 bytes of data:
+
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+Reply from 10.10.50.20: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.50.20:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+### HQ-CORE-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4136  (priority 4096 sys-id-ext 40)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 19        128.27   P2p
+Po2              Desg FWD 12        128.28   P2p
+
+### HQ-ACC-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        19
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8232  (priority 8192 sys-id-ext 40)
+             Address     000C.8536.9D79
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/22           Desg FWD 19        128.22   P2p
+Po1              Root FWD 19        128.27   P2p
+
+### HQ-ACC-SW2# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0004.9A5C.3635
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Root FWD 12        128.27   P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/22           Altn BLK 19        128.22   P2p
+
+### HQ-CORE-SW1(config)#
+interface FastEthernet0/1
+no shutdown
+exit
+
+### HQ-CORE-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P) 
+2      Po2(SU)           LACP   Fa0/3(P) Fa0/4(P)
+
+### HQ-ACC-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+### HQ-ACC-SW2# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+### HQ-CORE-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4136  (priority 4096 sys-id-ext 40)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 12        128.27   P2p
+Po2              Desg FWD 12        128.28   P2p
+
+### HQ-ACC-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8232  (priority 8192 sys-id-ext 40)
+             Address     000C.8536.9D79
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/22           Desg FWD 19        128.22   P2p
+Po1              Root FWD 12        128.27   P2p
+
+### HQ-ACC-SW2# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0004.9A5C.3635
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Root FWD 12        128.27   P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/22           Altn BLK 19        128.22   P2p
+
+### HQ-CORE-SW1# show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4146  (priority 4096 sys-id-ext 50)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/11           Desg FWD 19        128.11   P2p
+Fa0/12           Desg FWD 19        128.12   P2p
+
+### BR-SW1# show spanning-tree vlan 110
+VLAN0110
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4206
+             Address     0002.4A15.CE1D
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4206  (priority 4096 sys-id-ext 110)
+             Address     0002.4A15.CE1D
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Desg FWD 4         128.25   P2p
+
+### IT-PC1> ipconfig /renew
+IP Address......................: 10.10.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.10.1
+   DNS Server......................: 10.10.50.10
+
+### IT-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0009.7C4C.7703
+   Link-local IPv6 Address.........: FE80::209:7CFF:FE4C:7703
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-8B-8B-9B-00-09-7C-4C-77-03
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.474E.9D39
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-8B-8B-9B-00-09-7C-4C-77-03
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### IT-PC2> ipconfig /renew
+IP Address......................: 10.10.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.10.1
+   DNS Server......................: 10.10.50.10
+
+### IT-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.63A9.A4D4
+   Link-local IPv6 Address.........: FE80::201:63FF:FEA9:A4D4
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D9-4C-AD-86-00-01-63-A9-A4-D4
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.974D.A819
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D9-4C-AD-86-00-01-63-A9-A4-D4
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### HR-PC1> ipconfig /renew
+IP Address......................: 10.10.20.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.20.1
+   DNS Server......................: 10.10.50.10
+
+### HR-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.9767.CE21
+   Link-local IPv6 Address.........: FE80::2D0:97FF:FE67:CE21
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.20.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.20.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4D-90-89-0A-00-D0-97-67-CE-21
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A374.1A0B
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4D-90-89-0A-00-D0-97-67-CE-21
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### FIN-PC1> ipconfig /renew
+IP Address......................: 10.10.30.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.30.1
+   DNS Server......................: 10.10.50.10
+
+### FIN-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.5C50.3A6C
+   Link-local IPv6 Address.........: FE80::260:5CFF:FE50:3A6C
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.30.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.30.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-7A-91-0B-84-00-60-5C-50-3A-6C
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C927.9A84
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-7A-91-0B-84-00-60-5C-50-3A-6C
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### SALES-PC1> ipconfig /renew
+IP Address......................: 10.10.40.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.40.1
+   DNS Server......................: 10.10.50.10
+
+### SALES-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F351.7CC5
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FE51:7CC5
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.40.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.40.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2C-4E-34-5E-00-0A-F3-51-7C-C5
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F3D3.4E83
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2C-4E-34-5E-00-0A-F3-51-7C-C5
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### SALES-PC2> ipconfig /renew
+IP Address......................: 10.10.40.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.10.40.1
+   DNS Server......................: 10.10.50.10
+
+### SALES-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F234.5114
+   Link-local IPv6 Address.........: FE80::230:F2FF:FE34:5114
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.40.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.40.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D1-32-36-11-00-30-F2-34-51-14
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A322.0421
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-D1-32-36-11-00-30-F2-34-51-14
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### BR-PC1> ipconfig /renew
+IP Address......................: 10.20.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.20.10.1
+   DNS Server......................: 10.10.50.10
+
+### BR-PC1> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.4750.44CA
+   Link-local IPv6 Address.........: FE80::260:47FF:FE50:44CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.10.51
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.20.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-07-1D-BC-7B-00-60-47-50-44-CA
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0004.9A05.B029
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-07-1D-BC-7B-00-60-47-50-44-CA
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### BR-PC2> ipconfig /renew
+IP Address......................: 10.20.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: 10.20.10.1
+   DNS Server......................: 10.10.50.10
+
+### BR-PC2> ipconfig /all
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000C.852D.C2B9
+   Link-local IPv6 Address.........: FE80::20C:85FF:FE2D:C2B9
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.10.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.20.10.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-E5-78-82-18-00-0C-85-2D-C2-B9
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.A3C9.6670
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-E5-78-82-18-00-0C-85-2D-C2-B9
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### CORP-LAPTOP1> ipconfig /all
+Wireless0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.0C87.E127
+   Link-local IPv6 Address.........: FE80::290:CFF:FE87:E127
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.60.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.60.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 838762661
+   DHCPv6 Client DUID..............: 00-01-00-01-BD-68-7E-B7-00-90-0C-87-E1-27
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.F7BD.C7B0
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 838762661
+   DHCPv6 Client DUID..............: 00-01-00-01-BD-68-7E-B7-00-90-0C-87-E1-27
+   DNS Servers.....................: ::
+                                     10.10.50.10
+
+### GUEST-LAPTOP1> ipconfig /all
+Wireless0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0009.7C23.4AC1
+   Link-local IPv6 Address.........: FE80::209:7CFF:FE23:4AC1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.70.50
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.70.1
+   DHCP Servers....................: 10.10.50.10
+   DHCPv6 IAID.....................: 1807522898
+   DHCPv6 Client DUID..............: 00-01-00-01-52-CB-C4-1E-00-09-7C-23-4A-C1
+   DNS Servers.....................: ::
+                                     198.51.100.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.43C5.7C1E
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 1807522898
+   DHCPv6 Client DUID..............: 00-01-00-01-52-CB-C4-1E-00-09-7C-23-4A-C1
+   DNS Servers.....................: ::
+                                     198.51.100.10
+
+### SALES-PC1 web browser: http://intranet.corp.example
+{
+ "device": "SALES-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### HR-PC1 web browser: http://intranet.corp.example
+{
+ "device": "HR-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### CORP-LAPTOP1 web browser: http://intranet.corp.example
+{
+ "device": "CORP-LAPTOP1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### BR-PC1 web browser: http://intranet.corp.example
+{
+ "device": "BR-PC1",
+ "html": "<html><body><h1>Intranet test page</h1></body></html>",
+ "server": "10.10.50.20",
+ "status": "ok",
+ "text": "Intranet test page",
+ "url": "http://intranet.corp.example"
+}
+
+### HQ-EDGE-R1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           1   FULL/DR         00:00:38    10.255.0.6      GigabitEthernet0/2
+2.2.2.2           1   FULL/DR         00:00:38    10.255.0.2      GigabitEthernet0/1
+
+### HQ-CORE-SW1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/BDR        00:00:38    10.255.0.1      GigabitEthernet0/1
+
+### BR-R1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/BDR        00:00:37    10.255.0.5      GigabitEthernet0/0

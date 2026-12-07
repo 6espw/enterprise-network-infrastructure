@@ -1,0 +1,367 @@
+Test: T34
+Run: 2026-11-29 18:19 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Failed
+
+Checks:
+- [pass] F01 recovery: Passed (see F01.txt)
+- [pass] F02 recovery: Passed (see F02.txt)
+- [pass] F03 recovery: Passed (see F03.txt)
+- [pass] F04 recovery: Passed (see F04.txt)
+- [pass] F05 recovery: Passed (see F05.txt)
+- [pass] F06 recovery: Passed (see F06.txt)
+- [pass] F07 recovery: Passed (see F07.txt)
+- [pass] F08 recovery: Passed (see F08.txt)
+- [pass] F09 recovery: Passed (see F09.txt)
+- [pass] all 22 devices are present
+- [pass] 22 of 22 cables are connected
+- [pass] 46 of 46 labels have the expected text
+- [pass] 8 of 8 EtherChannel ports are bundled
+- [pass] the core is root for VLAN 40
+- [pass] HQ-ACC-SW1 has the backup root priority
+- [pass] F0/22 on HQ-ACC-SW2 is blocked
+- [FAIL] HQ-EDGE-R1: synchronized
+- [FAIL] HQ-EDGE-R1: uses 10.10.50.10
+- [FAIL] HQ-CORE-SW1: synchronized
+- [FAIL] HQ-CORE-SW1: uses 10.10.50.10
+- [FAIL] HQ-ACC-SW1: synchronized
+- [FAIL] HQ-ACC-SW1: uses 10.10.50.10
+- [FAIL] HQ-ACC-SW2: synchronized
+- [FAIL] HQ-ACC-SW2: uses 10.10.50.10
+- [pass] BR-R1: synchronized
+- [pass] BR-R1: uses 10.10.50.10
+- [pass] BR-SW1: synchronized
+- [pass] BR-SW1: uses 10.10.50.10
+- [pass] HQ-CORE-SW1: 19 unused ports checked, not shut down: []
+- [pass] HQ-ACC-SW1: 18 unused ports checked, not shut down: []
+- [pass] HQ-ACC-SW2: 20 unused ports checked, not shut down: []
+- [pass] BR-SW1: 23 unused ports checked, not shut down: []
+
+### HQ-CORE-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P) 
+2      Po2(SU)           LACP   Fa0/3(P) Fa0/4(P)
+
+### HQ-ACC-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+### HQ-ACC-SW2# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+### HQ-CORE-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4136  (priority 4096 sys-id-ext 40)
+             Address     00E0.F74B.7E4E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 12        128.27   P2p
+Po2              Desg FWD 12        128.28   P2p
+
+### HQ-ACC-SW1# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8232  (priority 8192 sys-id-ext 40)
+             Address     000C.8536.9D79
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/22           Desg FWD 19        128.22   P2p
+Po1              Root FWD 12        128.27   P2p
+
+### HQ-ACC-SW2# show spanning-tree vlan 40
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.F74B.7E4E
+             Cost        12
+             Port        27(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0004.9A5C.3635
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po2              Root FWD 12        128.27   P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/22           Altn BLK 19        128.22   P2p
+
+### HQ-EDGE-R1# show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1990)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec.
+loopfilter state is 'FSET' (Drift set from file), drift is - 0.000001193 s/s system poll interval is 4, never updated.
+
+### HQ-EDGE-R1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+ ~10.10.50.10   .INIT.          16   -        64      0      0.00           0.00              0.48
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-CORE-SW1# show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1990)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec.
+loopfilter state is 'FSET' (Drift set from file), drift is - 0.000001193 s/s system poll interval is 4, never updated.
+
+### HQ-CORE-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+ ~10.10.50.10   .INIT.          16   -        64      0      0.00           0.00              0.24
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-ACC-SW1# show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1990)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec.
+loopfilter state is 'FSET' (Drift set from file), drift is - 0.000001193 s/s system poll interval is 4, never updated.
+
+### HQ-ACC-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+ ~10.10.50.10   .INIT.          16   -        64      0      0.00           0.00              0.48
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-ACC-SW2# show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1990)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 0.00 msec, peer dispersion is 0.00 msec.
+loopfilter state is 'FSET' (Drift set from file), drift is - 0.000001193 s/s system poll interval is 4, never updated.
+
+### HQ-ACC-SW2# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+ ~10.10.50.10   .INIT.          16   -        64      0      0.00           0.00              0.24
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### BR-R1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE893D1E.00000207 (2:44:46.519 UTC Mon Nov 30 2026)
+clock offset is 0.00 msec, root delay is 1.00  msec
+root dispersion is 21.03 msec, peer dispersion is 0.00 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 10 sec ago.
+
+### BR-R1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    90       64      4      1.00           0.00              0.00
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### BR-SW1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE893D6F.0000033E (2:46:7.830 UTC Mon Nov 30 2026)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 22.23 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 9 sec ago.
+
+### BR-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    9        16      377    0.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-CORE-SW1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel1          unassigned      YES unset  up                    up 
+Port-channel2          unassigned      YES unset  up                    up 
+FastEthernet0/1        unassigned      YES unset  up                    up 
+FastEthernet0/2        unassigned      YES unset  up                    up 
+FastEthernet0/3        unassigned      YES unset  up                    up 
+FastEthernet0/4        unassigned      YES unset  up                    up 
+FastEthernet0/5        unassigned      YES unset  administratively down down 
+FastEthernet0/6        unassigned      YES unset  administratively down down 
+FastEthernet0/7        unassigned      YES unset  administratively down down 
+FastEthernet0/8        unassigned      YES unset  administratively down down 
+FastEthernet0/9        unassigned      YES unset  administratively down down 
+FastEthernet0/10       unassigned      YES unset  administratively down down 
+FastEthernet0/11       unassigned      YES unset  up                    up 
+FastEthernet0/12       unassigned      YES unset  up                    up 
+FastEthernet0/13       unassigned      YES unset  administratively down down 
+FastEthernet0/14       unassigned      YES unset  administratively down down 
+FastEthernet0/15       unassigned      YES unset  administratively down down 
+FastEthernet0/16       unassigned      YES unset  administratively down down 
+FastEthernet0/17       unassigned      YES unset  administratively down down 
+FastEthernet0/18       unassigned      YES unset  administratively down down 
+FastEthernet0/19       unassigned      YES unset  administratively down down 
+FastEthernet0/20       unassigned      YES unset  administratively down down 
+FastEthernet0/21       unassigned      YES unset  administratively down down 
+FastEthernet0/22       unassigned      YES unset  administratively down down 
+FastEthernet0/23       unassigned      YES unset  administratively down down 
+FastEthernet0/24       unassigned      YES unset  administratively down down 
+GigabitEthernet0/1     10.255.0.2      YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down 
+Vlan10                 10.10.10.1      YES manual up                    up 
+Vlan20                 10.10.20.1      YES manual up                    up 
+Vlan30                 10.10.30.1      YES manual up                    up 
+Vlan40                 10.10.40.1      YES manual up                    up 
+Vlan50                 10.10.50.1      YES manual up                    up 
+Vlan60                 10.10.60.1      YES manual up                    up 
+Vlan70                 10.10.70.1      YES manual up                    up 
+Vlan99                 10.10.99.1      YES manual up                    up
+
+### HQ-ACC-SW1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel1          unassigned      YES manual up                    up 
+FastEthernet0/1        unassigned      YES manual up                    up 
+FastEthernet0/2        unassigned      YES manual up                    up 
+FastEthernet0/3        unassigned      YES manual up                    up 
+FastEthernet0/4        unassigned      YES manual up                    up 
+FastEthernet0/5        unassigned      YES manual up                    up 
+FastEthernet0/6        unassigned      YES manual administratively down down 
+FastEthernet0/7        unassigned      YES manual administratively down down 
+FastEthernet0/8        unassigned      YES manual administratively down down 
+FastEthernet0/9        unassigned      YES manual administratively down down 
+FastEthernet0/10       unassigned      YES manual administratively down down 
+FastEthernet0/11       unassigned      YES manual administratively down down 
+FastEthernet0/12       unassigned      YES manual administratively down down 
+FastEthernet0/13       unassigned      YES manual administratively down down 
+FastEthernet0/14       unassigned      YES manual administratively down down 
+FastEthernet0/15       unassigned      YES manual administratively down down 
+FastEthernet0/16       unassigned      YES manual administratively down down 
+FastEthernet0/17       unassigned      YES manual administratively down down 
+FastEthernet0/18       unassigned      YES manual administratively down down 
+FastEthernet0/19       unassigned      YES manual administratively down down 
+FastEthernet0/20       unassigned      YES manual administratively down down 
+FastEthernet0/21       unassigned      YES manual administratively down down 
+FastEthernet0/22       unassigned      YES manual up                    up 
+FastEthernet0/23       unassigned      YES manual up                    up 
+FastEthernet0/24       unassigned      YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES manual administratively down down 
+GigabitEthernet0/2     unassigned      YES manual administratively down down 
+Vlan1                  unassigned      YES manual administratively down down 
+Vlan99                 10.10.99.11     YES manual up                    up
+
+### HQ-ACC-SW2# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel2          unassigned      YES manual up                    up 
+FastEthernet0/1        unassigned      YES manual up                    up 
+FastEthernet0/2        unassigned      YES manual up                    up 
+FastEthernet0/3        unassigned      YES manual administratively down down 
+FastEthernet0/4        unassigned      YES manual administratively down down 
+FastEthernet0/5        unassigned      YES manual up                    up 
+FastEthernet0/6        unassigned      YES manual administratively down down 
+FastEthernet0/7        unassigned      YES manual administratively down down 
+FastEthernet0/8        unassigned      YES manual administratively down down 
+FastEthernet0/9        unassigned      YES manual administratively down down 
+FastEthernet0/10       unassigned      YES manual administratively down down 
+FastEthernet0/11       unassigned      YES manual administratively down down 
+FastEthernet0/12       unassigned      YES manual administratively down down 
+FastEthernet0/13       unassigned      YES manual administratively down down 
+FastEthernet0/14       unassigned      YES manual administratively down down 
+FastEthernet0/15       unassigned      YES manual administratively down down 
+FastEthernet0/16       unassigned      YES manual administratively down down 
+FastEthernet0/17       unassigned      YES manual administratively down down 
+FastEthernet0/18       unassigned      YES manual administratively down down 
+FastEthernet0/19       unassigned      YES manual administratively down down 
+FastEthernet0/20       unassigned      YES manual administratively down down 
+FastEthernet0/21       unassigned      YES manual administratively down down 
+FastEthernet0/22       unassigned      YES manual up                    up 
+FastEthernet0/23       unassigned      YES manual up                    up 
+FastEthernet0/24       unassigned      YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES manual administratively down down 
+GigabitEthernet0/2     unassigned      YES manual administratively down down 
+Vlan1                  unassigned      YES manual administratively down down 
+Vlan99                 10.10.99.12     YES manual up                    up
+
+### BR-SW1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/1        unassigned      YES manual up                    up 
+FastEthernet0/2        unassigned      YES manual up                    up 
+FastEthernet0/3        unassigned      YES manual administratively down down 
+FastEthernet0/4        unassigned      YES manual administratively down down 
+FastEthernet0/5        unassigned      YES manual administratively down down 
+FastEthernet0/6        unassigned      YES manual administratively down down 
+FastEthernet0/7        unassigned      YES manual administratively down down 
+FastEthernet0/8        unassigned      YES manual administratively down down 
+FastEthernet0/9        unassigned      YES manual administratively down down 
+FastEthernet0/10       unassigned      YES manual administratively down down 
+FastEthernet0/11       unassigned      YES manual administratively down down 
+FastEthernet0/12       unassigned      YES manual administratively down down 
+FastEthernet0/13       unassigned      YES manual administratively down down 
+FastEthernet0/14       unassigned      YES manual administratively down down 
+FastEthernet0/15       unassigned      YES manual administratively down down 
+FastEthernet0/16       unassigned      YES manual administratively down down 
+FastEthernet0/17       unassigned      YES manual administratively down down 
+FastEthernet0/18       unassigned      YES manual administratively down down 
+FastEthernet0/19       unassigned      YES manual administratively down down 
+FastEthernet0/20       unassigned      YES manual administratively down down 
+FastEthernet0/21       unassigned      YES manual administratively down down 
+FastEthernet0/22       unassigned      YES manual administratively down down 
+FastEthernet0/23       unassigned      YES manual administratively down down 
+FastEthernet0/24       unassigned      YES manual administratively down down 
+GigabitEthernet0/1     unassigned      YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES manual administratively down down 
+Vlan1                  unassigned      YES manual administratively down down 
+Vlan199                10.20.99.11     YES manual up                    up

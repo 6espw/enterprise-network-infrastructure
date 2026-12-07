@@ -1,0 +1,96 @@
+Test: T29
+Run: 2026-11-29 12:50 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] HQ-EDGE-R1: synchronized
+- [pass] HQ-EDGE-R1: uses 10.10.50.10
+- [pass] HQ-CORE-SW1: synchronized
+- [pass] HQ-CORE-SW1: uses 10.10.50.10
+- [pass] HQ-ACC-SW1: synchronized
+- [pass] HQ-ACC-SW1: uses 10.10.50.10
+- [pass] HQ-ACC-SW2: synchronized
+- [pass] HQ-ACC-SW2: uses 10.10.50.10
+- [pass] BR-R1: synchronized
+- [pass] BR-R1: uses 10.10.50.10
+- [pass] BR-SW1: synchronized
+- [pass] BR-SW1: uses 10.10.50.10
+
+### HQ-EDGE-R1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F24.0000038A (0:36:52.906 UTC Mon Nov 30 2026)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 13.83 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 8 sec ago.
+
+### HQ-EDGE-R1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      377    0.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-CORE-SW1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F24.00000331 (0:36:52.817 UTC Mon Nov 30 2026)
+clock offset is 2.00 msec, root delay is 0.00  msec
+root dispersion is 13.83 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 9 sec ago.
+
+### HQ-CORE-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      377    0.00           2.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-ACC-SW1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F24.0000031A (0:36:52.794 UTC Mon Nov 30 2026)
+clock offset is 1.00 msec, root delay is 0.00  msec
+root dispersion is 13.83 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 9 sec ago.
+
+### HQ-ACC-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      243    0.00           1.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### HQ-ACC-SW2# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F25.0000006D (0:36:53.109 UTC Mon Nov 30 2026)
+clock offset is 0.00 msec, root delay is 0.00  msec
+root dispersion is 13.84 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 8 sec ago.
+
+### HQ-ACC-SW2# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      377    0.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### BR-R1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F24.000003AA (0:36:52.938 UTC Mon Nov 30 2026)
+clock offset is 0.00 msec, root delay is 1.00  msec
+root dispersion is 13.83 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 9 sec ago.
+
+### BR-R1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      327    1.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+
+### BR-SW1# show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.50.10
+nominal freq is 250.0000 Hz, actual freq is 249.9990 Hz, precision is 2**24
+reference time is EE891F24.000002E3 (0:36:52.739 UTC Mon Nov 30 2026)
+clock offset is 3.00 msec, root delay is 0.00  msec
+root dispersion is 13.83 msec, peer dispersion is 0.12 msec.
+loopfilter state is 'CTRL' (Normal Controlled Loop), drift is - 0.000001193 s/s system poll interval is 4, last update was 9 sec ago.
+
+### BR-SW1# show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.50.10   127.127.1.1     1    8        16      377    0.00           3.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured

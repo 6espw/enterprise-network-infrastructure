@@ -1,0 +1,41 @@
+Test: T07
+Run: 2026-11-29 15:34 (Windows time)
+Packet Tracer: 9.0.1.0858
+Result: Passed
+
+Checks:
+- [pass] the external name resolved to 198.51.100.10
+- [pass] the internal name was not found: host_not_found
+- [pass] GUEST-LAPTOP1 http://www.internet.example: status ok, page opened: True, expected: True
+
+### GUEST-LAPTOP1> ping www.internet.example
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time=36ms TTL=125
+Reply from 198.51.100.10: bytes=32 time=19ms TTL=125
+Reply from 198.51.100.10: bytes=32 time=37ms TTL=125
+Reply from 198.51.100.10: bytes=32 time=101ms TTL=125
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 19ms, Maximum = 101ms, Average = 48ms
+
+### GUEST-LAPTOP1 web browser: http://intranet.corp.example
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "",
+ "status": "host_not_found",
+ "text": "",
+ "url": "http://intranet.corp.example"
+}
+
+### GUEST-LAPTOP1 web browser: http://www.internet.example
+{
+ "device": "GUEST-LAPTOP1",
+ "html": "<html><body><h1>Internet test page</h1></body></html>",
+ "server": "198.51.100.10",
+ "status": "ok",
+ "text": "Internet test page",
+ "url": "http://www.internet.example"
+}
